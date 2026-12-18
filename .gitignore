@@ -1,3 +1,6 @@
 .DS_Store
 *.prg
 bin/
+*.der
+*.pem
+developer_key*

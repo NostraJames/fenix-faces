@@ -1,0 +1,9 @@
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+  <iq:application entry="FacesApp" id="ce0114ea92d6472a8249140768bf8d72" launcherIcon="@Drawables.LauncherIcon"
+      minApiLevel="4.2.0" name="@Strings.AppName" type="watchface" version="0.1.0">
+    <iq:products><iq:product id="fenix8solar51mm"/></iq:products>
+    <iq:permissions><iq:uses-permission id="SensorHistory"/></iq:permissions>
+    <iq:languages/>
+    <iq:barrels/>
+  </iq:application>
+</iq:manifest>
