@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fenix watch face mocks (MIP)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#14161a;color:#c8d0c8;font:15px/1.5 system-ui,sans-serif;padding:32px}
+h1{font-size:22px;margin-bottom:4px} .sub{opacity:.7;margin-bottom:24px;max-width:860px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:34px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:36px}
+figure{width:454px} figcaption{margin-top:12px;font-size:13px;opacity:.78}
+figcaption b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
+/* Drawn on a 454 canvas for easy reading; real screen is 280x280 so every size here is ~0.62x on the watch.
+   Rules: 64-colour palette only (channels 00/55/AA/FF), flat fills, no glow/gradient/animation, 1-2px lines. */
+.face{width:454px;height:454px;border-radius:50%;background:#000;position:relative;overflow:hidden;
+  box-shadow:0 0 0 8px #2a2d31;font-family:"Share Tech Mono","JetBrains Mono",ui-monospace,monospace;font-size:20px;line-height:1.35}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+svg.abs{inset:0}
+table{border-collapse:collapse;font-size:13px;margin-top:6px} td,th{border-bottom:1px solid #2a2f33;padding:6px 14px 6px 0;text-align:left}
+code{background:#1c2023;padding:1px 5px;border-radius:3px}
+.sw{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:middle}
+
+/* palette: G #55FF55  g #005500  A #FFAA00  W #FFFFFF  K #555555 */
+.wy{color:#55FF55}
+.wy .am{color:#FFAA00}.wy .dim{color:#005500}
+.wy .big{top:92px;font-size:100px;line-height:1;letter-spacing:-3px;color:#FFFFFF}
+.wy .rows{left:78px;width:298px;top:226px;line-height:1.55}
+.wy .r{display:flex;white-space:pre}.wy .r span:nth-child(1){width:26px}.wy .r span:nth-child(2){width:100px}.wy .r>:last-child{margin-left:auto}
+.wy .bar{height:10px;width:64px;background:#005500;align-self:center;position:relative}
+.wy .bar i{position:absolute;left:0;top:0;bottom:0;background:#55FF55}
+
+.mt{color:#AAFF00}
+.mt .tm{top:30px;font-size:72px;line-height:1;color:#FFFFFF}
+.mt .radar{left:102px;top:116px;width:250px;height:250px;border-radius:50%;border:3px solid #AAFF00}
+.mt .ring{position:absolute;border:2px solid #556B00;border-radius:50%}
+.mt .ax{position:absolute;background:#556B00}
+.mt .blip{position:absolute;width:14px;height:14px;background:#FFFFFF;margin:-7px}
+.mt .box{width:84px;border:2px solid #AAFF00;padding:4px 0;text-align:center;font-size:17px;line-height:1.1}
+.mt .box b{display:block;font-size:34px;font-weight:400;color:#FFFFFF}
+.mt .foot{top:392px;font-size:18px}
+
+.om{color:#AAAAAA}
+.om .tile{position:absolute;background:#000;border:3px solid #555555;border-radius:12px;padding:6px 10px}
+.om .tile.act{border-color:#55AAFF}
+.om .k{font-size:16px;color:#AAAAAA}
+.om .v{font-size:38px;line-height:1.05;color:#FFFFFF}
+.om .v small{font-size:17px}
+.om .ws{top:22px;display:flex;justify-content:center;gap:10px;font-size:20px}
+.om .ws span{width:24px;text-align:center;color:#555555}.om .ws .on{color:#000;background:#55AAFF}
+.om .st{top:408px;font-size:18px;display:flex;justify-content:center;gap:16px}
+.t1 .time{left:77px;top:60px;width:300px;height:124px}
+.t1 .time .v{font-size:88px;letter-spacing:-3px;text-align:center;margin-top:-4px}
+.ff .p{left:104px;top:56px;color:#55FF55}.ff .p i{color:#55AAFF;font-style:normal}
+.ff .big{left:100px;top:86px;font-size:92px;line-height:1;color:#55AAFF;letter-spacing:-3px}
+.ff .list{left:104px;top:190px;font-size:19px;line-height:1.45;width:270px}
+.ff .list div{display:flex}.ff .list em{font-style:normal;width:96px;color:#55AAFF}
+.ff .pal{left:104px;top:398px;display:flex}.ff .pal i{width:21px;height:14px}
+</style></head><body>
+<h1>Fenix watch face mocks — MIP edition</h1>
+<div class="sub">Built for a transflective memory-in-pixel screen: 64 colours, flat fills only, large text, no glows or gradients, nothing animated. Mocks are drawn on a 454 px canvas for legibility; the real screen is probably 280×280, so Monkey C would scale everything by ~0.62. Values tick live here; on the watch they come from its sensors.</div>
+
+<h2>Weyland-Yutani / Alien</h2>
+<div class="row">
+<figure><div class="face wy">
+  <svg class="abs" viewBox="0 0 454 454" id="ticks"></svg>
+  <div class="abs c am" style="top:48px;font-size:19px;letter-spacing:.3em">WEYLAND-YUTANI</div>
+  <div class="abs c big"><span data-t="hm">14:07</span></div>
+  <div class="abs c am" style="top:194px;font-size:22px"><span data-t="date">TUE 17 DEC</span></div>
+  <div class="abs rows">
+    <div class="r"><span class="dim">&gt;</span><span>HR</span><span style="color:#FFFFFF"><span data-hr>072</span> BPM</span></div>
+    <div class="r"><span class="dim">&gt;</span><span>BODY</span><span class="bar"><i style="width:84%"></i></span><span>84</span></div>
+    <div class="r"><span class="dim">&gt;</span><span>STEPS</span><span class="bar"><i style="width:64%"></i></span><span>6412</span></div>
+    <div class="r"><span class="dim">&gt;</span><span>STRESS</span><span class="am">23 NOMINAL</span></div>
+  </div>
+  <div class="abs c dim" style="top:398px;font-size:17px;color:#55AA55">MU-TH-UR ONLINE</div>
+</div>
+<figcaption><b>1 · MU-TH-UR terminal</b>Green on black, amber for the company name and date. Bezel ticks fill with step progress. On a MIP screen these greens and the white time stay sharp in sunlight. Stress shows red "CREW AT RISK" when high.</figcaption></figure>
+
+<figure><div class="face mt">
+  <div class="abs c tm"><span data-t="hm">14:07</span></div>
+  <div class="abs radar">
+    <div class="ring" style="inset:62px"></div><div class="ring" style="inset:32px"></div><div class="ring" style="inset:92px"></div>
+    <div class="ax" style="left:50%;top:0;bottom:0;width:2px"></div><div class="ax" style="top:50%;left:0;right:0;height:2px"></div>
+    <div class="blip" style="left:50%;top:50%;width:20px;height:20px;margin:-10px;background:#FFAA00"></div>
+    <div class="blip" style="left:72%;top:30%"></div><div class="blip" style="left:30%;top:68%"></div><div class="blip" style="left:64%;top:78%"></div>
+  </div>
+  <div class="abs box" style="left:16px;top:196px">HR<b data-hr>72</b>BPM</div>
+  <div class="abs box" style="right:16px;top:196px">STEPS<b>6.4K</b>/10K</div>
+  <div class="abs box" style="left:40px;top:298px;width:76px">BODY<b style="font-size:28px">84</b></div>
+  <div class="abs box" style="right:40px;top:298px;width:76px">BATT<b style="font-size:28px">71</b></div>
+  <div class="abs c foot"><span data-t="date">TUE 17 DEC</span> · 9 DAYS</div>
+</div>
+<figcaption><b>2 · Motion tracker</b>The Aliens tracker, static: yellow-green rings and crosshair, your pulse as the amber centre blip, other blips as decoration. No sweep animation (a MIP face redraws once a second at most). Easy to draw with plain circles and rectangles.</figcaption></figure>
+</div>
+
+<h2>Omarchy</h2>
+<div class="row">
+<figure><div class="face om t1">
+  <div class="abs c ws"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  <div class="tile time act"><div class="k">CLOCK</div><div class="v"><span data-t="hm">14:07</span></div></div>
+  <div class="tile" style="left:77px;top:192px;width:146px;height:92px"><div class="k">HEART</div><div class="v" style="color:#FF5555"><span data-hr>72</span><small> bpm</small></div></div>
+  <div class="tile" style="left:231px;top:192px;width:146px;height:92px"><div class="k">STEPS</div><div class="v">6,412</div></div>
+  <div class="tile" style="left:77px;top:292px;width:146px;height:92px"><div class="k">BODY</div><div class="v" style="color:#55FF55">84<small>%</small></div></div>
+  <div class="tile" style="left:231px;top:292px;width:146px;height:92px"><div class="k">STRESS</div><div class="v" style="color:#FFAA55">23</div></div>
+  <div class="abs c st"><span style="color:#55FF55">71%</span><span data-t="date3" style="color:#55FFFF">TUE 17</span><span style="color:#AA55FF">2 MSG</span></div>
+</div>
+<figcaption><b>3 · Tiled</b>Hyprland look: workspace numbers on top (they could map to watch pages), gapped rounded tiles, the focused one outlined in accent blue, a status line like the Omarchy bar. Only seven flat colours; any Omarchy theme can be remapped to the nearest palette entries.</figcaption></figure>
+
+<figure><div class="face om ff">
+  <div class="abs p"><i>❯</i> date +%R</div>
+  <div class="abs big"><span data-t="hm">14:07</span></div>
+  <div class="abs list">
+    <div><em style="color:#55FF55;width:auto">james@fenix</em></div>
+    <div style="color:#555555">--------------</div>
+    <div><em>HR</em><span style="color:#FF5555"><span data-hr>72</span> bpm</span></div>
+    <div><em>Steps</em><span style="color:#FFFFFF">6,412 / 10k</span></div>
+    <div><em>Body</em><span style="color:#55FF55">84%</span></div>
+    <div><em>Stress</em><span style="color:#FFAA55">23 low</span></div>
+    <div><em>Battery</em><span style="color:#FFFFFF">71% · 9d</span></div>
+  </div>
+  <div class="abs pal"><i style="background:#FF5555"></i><i style="background:#FFAA55"></i><i style="background:#FFFF55"></i><i style="background:#55FF55"></i><i style="background:#55FFFF"></i><i style="background:#55AAFF"></i><i style="background:#AA55FF"></i></div>
+</div>
+<figcaption><b>4 · Fetch</b>A terminal screenshot: a <code>date</code> prompt, big time, then a fastfetch-style list with the colour-block row. All text, no graphics, so it is the cheapest to draw and the easiest to read.</figcaption></figure>
+</div>
+
+<h2>Palette used (all valid MIP colours)</h2>
+<div><span class="sw" style="background:#55FF55"></span>#55FF55 <span class="sw" style="background:#005500"></span>#005500 <span class="sw" style="background:#FFAA00"></span>#FFAA00 <span class="sw" style="background:#AAFF00"></span>#AAFF00 <span class="sw" style="background:#55AAFF"></span>#55AAFF <span class="sw" style="background:#FF5555"></span>#FF5555 <span class="sw" style="background:#AA55FF"></span>#AA55FF <span class="sw" style="background:#555555"></span>#555555 <span class="sw" style="background:#fff"></span>#FFFFFF</div>
+
+<h2>Live data (Monkey C)</h2>
+<table>
+<tr><th>Field</th><th>API</th></tr>
+<tr><td>Heart rate</td><td><code>Activity.getActivityInfo().currentHeartRate</code></td></tr>
+<tr><td>Steps, goal</td><td><code>ActivityMonitor.getInfo().steps / .stepGoal</code></td></tr>
+<tr><td>Body Battery, stress</td><td><code>SensorHistory.getBodyBatteryHistory / getStressHistory</code></td></tr>
+<tr><td>Battery, days left</td><td><code>System.getSystemStats().battery / .batteryInDays</code></td></tr>
+<tr><td>Notifications</td><td><code>System.getDeviceSettings().notificationCount</code></td></tr>
+</table>
+<script>
+const $=(s)=>[...document.querySelectorAll(s)];
+(()=>{const g=document.getElementById('ticks');let h='';for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,c=Math.cos(a),s=Math.sin(a),r2=i%5?218:224;
+h+=`<line x1="${227+c*208}" y1="${227+s*208}" x2="${227+c*r2}" y2="${227+s*r2}" stroke="${i<38?'#55FF55':'#005500'}" stroke-width="${i%5?2:4}"/>`}g.innerHTML=h})();
+let hr=72;
+function tick(){const d=new Date(),p=n=>String(n).padStart(2,'0'),D=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ $('[data-t=hm]').forEach(e=>e.textContent=p(d.getHours())+':'+p(d.getMinutes()));
+ $('[data-t=date]').forEach(e=>e.textContent=`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`);
+ $('[data-t=date3]').forEach(e=>e.textContent=`${D[d.getDay()]} ${d.getDate()}`);
+ hr=Math.max(58,Math.min(96,Math.round(hr+(Math.random()-.5)*5)));
+ $('[data-hr]').forEach(e=>e.textContent=e.closest('.wy')?String(hr).padStart(3,'0'):hr);}
+tick();setInterval(tick,1000);
+</script></body></html>
